@@ -326,6 +326,9 @@ export const WETTELIJKE_VERMELDINGEN = {
   /** Boek XIX WER, art. XIX.4, 1°: afzonderlijk maximumtarief voor de verwijlinterest. */
   consumentInterestGrens:
     "Voor verwijlinterest op het openstaande saldo geldt een afzonderlijk maximumtarief: de wettelijke interestvoet voor betalingsachterstand bij handelstransacties voor de betrokken periode.",
+  /** Boek XIX WER, art. XIX.2: de onderneming respecteert eerst de wachttermijn. */
+  consumentGeenSchadebeding:
+    "Zonder een geldige kosteloze eerste herinnering en verstreken wachttermijn mag de onderneming geen verwijlinterest of forfaitaire vergoeding vorderen.",
   /** Algemene disclaimer, letterlijk hergebruikt in de voettekst van elke modelbrief. */
   disclaimer:
     "Deze tool geeft algemene informatie en rekenhulp, geen juridisch advies: laat bij betwisting of grote bedragen uw berekening nakijken door een advocaat, gerechtsdeurwaarder of incassopartner.",

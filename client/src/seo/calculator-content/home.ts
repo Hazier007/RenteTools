@@ -54,7 +54,7 @@ export const homeContent: CalculatorEducationalContent = {
     },
     {
       question: "Hoeveel interest mag ik aanrekenen op een onbetaalde factuur?",
-      answer: `Aan een onderneming: de interestvoet voor handelstransacties, ${formatPercent(actueel.handelS1)} in het eerste semester van ${actueel.jaar}, van rechtswege vanaf de dag na de vervaldag, plus €${B2B_FORFAIT_EUR} forfait per factuur. Aan een consument: pas na een gratis herinnering en ${CONSUMENT_WACHTTERMIJN_DAGEN} kalenderdagen, met een plafond op interest en kosten. Aan een particulier in burgerlijke zaken: de wettelijke interestvoet van ${formatPercent(actueel.burgerlijk)} vanaf de ingebrekestelling.`,
+      answer: `Aan een onderneming: de interestvoet voor handelstransacties, ${formatPercent(actueel.handelS1)} in het eerste semester van ${actueel.jaar}, van rechtswege vanaf de dag na de vervaldag, plus €${B2B_FORFAIT_EUR} forfait per factuur. Aan een consument: pas na een gratis herinnering en ${CONSUMENT_WACHTTERMIJN_DAGEN} kalenderdagen, met een apart maximumtarief voor de verwijlinterest en een apart maximumbedrag voor de overeengekomen forfaitaire vergoeding. Aan een particulier in burgerlijke zaken: de wettelijke interestvoet van ${formatPercent(actueel.burgerlijk)} vanaf de ingebrekestelling.`,
     },
     {
       question: "Zijn de calculators gratis en anoniem?",

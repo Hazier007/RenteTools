@@ -102,6 +102,7 @@ describe("Boek XIX WER: apart forfaitplafond in de publieke tekst en FAQ", () =>
     expect(page).toContain("€90 het wettelijke maximum voor de forfaitaire vergoeding");
     expect(page).toMatch(/"@type"\s*:\s*"FAQPage"/);
     expect(page).toContain("€90, zonder de interest mee te tellen");
-    expect(home + page).not.toMatch(/interest (plus|en) kosten samen/i);
+    expect(home).toContain("apart maximumbedrag voor de overeengekomen forfaitaire vergoeding");
+    expect(home + page).not.toMatch(/interest (plus|en) kosten samen|plafond op interest en kosten/i);
   });
 });
