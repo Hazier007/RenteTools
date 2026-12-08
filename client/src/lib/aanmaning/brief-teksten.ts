@@ -4,7 +4,7 @@ import {
   CONSUMENT_WACHTTERMIJN_DAGEN,
   WETTELIJKE_VERMELDINGEN,
   berekenConsumentWachttermijn,
-  consumentMaxVoetTekst,
+  consumentForfaitMaximumTekst,
   formatPercent,
   getActueleRentevoeten,
   type InterestBerekening,
@@ -129,11 +129,9 @@ function bijlageBerekening(b: InterestBerekening, opties: { indicatief: boolean 
   ];
   if (b.regime === "consument" && b.plafond !== null) {
     noten.push(
-      `${WETTELIJKE_VERMELDINGEN.consumentPlafond} Voor dit saldo is dat maximaal ${eur(b.plafond)} (art. XIX.4 WER).`,
+      `${consumentForfaitMaximumTekst(eur(b.plafond))} Die vergoeding is niet opgenomen in het indicatieve totaal.`,
+      WETTELIJKE_VERMELDINGEN.consumentInterestGrens,
     );
-    if (b.interest > b.plafond) {
-      noten.push(`De berekende interest (${eur(b.interest)}) overschrijdt dat plafond; er mag niet meer dan ${eur(b.plafond)} aangerekend worden.`);
-    }
   }
 
   return {
@@ -224,8 +222,6 @@ function consumentEersteHerinnering(g: BriefGegevens, b: InterestBerekening): Br
   const kanaal = g.herinneringKanaal ?? "post";
   const verzonden = g.herinneringVerzonden ?? g.briefdatum;
   const termijn = berekenConsumentWachttermijn(verzonden, kanaal);
-  const actueel = getActueleRentevoeten();
-  const maxVoet = termijn.start.getMonth() < 6 ? actueel.handelS1 : actueel.handelS2;
   const plafond = b.plafond ?? 0;
   const omschrijving = g.omschrijving?.trim() || "[omschrijving van het product of de dienst]";
   const contact = [g.schuldeiser.email?.trim(), g.schuldeiser.telefoon?.trim()].filter(Boolean).join(" of ");
@@ -245,10 +241,7 @@ function consumentEersteHerinnering(g: BriefGegevens, b: InterestBerekening): Br
           : " (de derde werkdag na de verzending van deze herinnering per post)"
       } en loopt tot en met ${datumLang(termijn.uiterlijkeBetaaldag)}.`,
       `Wij vragen u het bedrag van ${eur(b.hoofdsom)} vóór het einde van die termijn over te schrijven op rekening ${iban} met vermelding van het factuurnummer ${nr}. Hebt u intussen al betaald, dan mag u deze brief als niet verzonden beschouwen.`,
-      `Blijft betaling na die termijn uit, dan kunnen wij overeenkomstig het schadebeding in onze algemene voorwaarden verwijlinterest en een forfaitaire schadevergoeding aanrekenen. ${consumentMaxVoetTekst(
-        termijn.start.getFullYear(),
-        maxVoet,
-      )} Interest en kosten samen zijn voor dit saldo wettelijk beperkt tot maximaal ${eur(plafond)} (art. XIX.4 WER). Een indicatieve berekening vindt u ter informatie in de bijlage.`,
+      `Blijft betaling na die termijn uit, dan kunnen wij overeenkomstig het schadebeding in onze algemene voorwaarden verwijlinterest en/of een forfaitaire vergoeding aanrekenen. ${consumentForfaitMaximumTekst(eur(plafond))} ${WETTELIJKE_VERMELDINGEN.consumentInterestGrens} Een indicatieve berekening vindt u ter informatie in de bijlage.`,
       `Hebt u vragen over deze factuur of lukt betalen in één keer niet, neem dan contact met ons op${contact ? ` via ${contact}` : ""}; dan zoeken we samen een oplossing.`,
     ],
     slot: ["Met vriendelijke groeten,", "", g.schuldeiser.naam.trim() || "[Naam schuldeiser]"],

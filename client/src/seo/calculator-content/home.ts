@@ -38,7 +38,7 @@ export const homeContent: CalculatorEducationalContent = {
       blocks: [
         {
           kind: "p",
-          text: `Betaalt een zakelijke klant uw factuur te laat, dan mag u van rechtswege nalatigheidsinterest aanrekenen vanaf de dag na de vervaldag (wet van 2 augustus 2002), plus een forfaitaire schadevergoeding van €${B2B_FORFAIT_EUR} per factuur. De calculator rekent de interest per semester tegen de voet die toen gold en levert een bedrag dat u in uw aanmaning kunt opnemen. Voor consumenten gelden strengere regels: eerst een kosteloze herinnering, dan ${CONSUMENT_WACHTTERMIJN_DAGEN} kalenderdagen wachten, en een plafond op interest en kosten samen (Boek XIX WER).`,
+          text: `Betaalt een zakelijke klant uw factuur te laat, dan mag u van rechtswege nalatigheidsinterest aanrekenen vanaf de dag na de vervaldag (wet van 2 augustus 2002), plus een forfaitaire schadevergoeding van €${B2B_FORFAIT_EUR} per factuur. De calculator rekent de interest per semester tegen de voet die toen gold en levert een bedrag dat u in uw aanmaning kunt opnemen. Voor consumenten gelden strengere regels: eerst een kosteloze herinnering, dan ${CONSUMENT_WACHTTERMIJN_DAGEN} kalenderdagen wachten, en aparte maxima voor de verwijlinterest en de eventueel overeengekomen forfaitaire vergoeding (Boek XIX WER).`,
         },
         {
           kind: "p",

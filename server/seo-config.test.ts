@@ -93,3 +93,15 @@ describe('CAL-158 duplicate-title prevention', () => {
     expect(fb.metaTitle).toMatch(/Interesten\.be$/);
   });
 });
+
+describe("Boek XIX WER: apart forfaitplafond in de publieke tekst en FAQ", () => {
+  it("gebruikt de juiste consumentenregel op home, artikel en in FAQ-schema", () => {
+    const home = injectSeoMeta(baseHtml, "/");
+    const page = injectSeoMeta(baseHtml, "/lenen/wettelijke-rentevoet-belgie");
+    expect(home).toContain("aparte maxima voor de verwijlinterest");
+    expect(page).toContain("€90 het wettelijke maximum voor de forfaitaire vergoeding");
+    expect(page).toMatch(/"@type"\s*:\s*"FAQPage"/);
+    expect(page).toContain("€90, zonder de interest mee te tellen");
+    expect(home + page).not.toMatch(/interest (plus|en) kosten samen/i);
+  });
+});

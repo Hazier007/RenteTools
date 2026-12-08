@@ -149,7 +149,7 @@ export function getActueleRentevoeten() {
 }
 
 /**
- * Plafond op schadebeding (interest + kosten samen) bij consumentenschulden,
+ * Plafond uitsluitend voor de forfaitaire vergoeding bij consumentenschulden,
  * Boek XIX WER art. XIX.4, van toepassing sinds 1 september 2023.
  */
 export function berekenBoekXIXPlafond(openstaandSaldo: number): number {
@@ -182,6 +182,7 @@ export interface InterestBerekening {
   periodes: InterestPeriode[];
   interest: number;
   forfait: number;
+  /** Wettelijk maximum van de forfaitaire vergoeding bij consumenten, niet van de interest. */
   plafond: number | null;
   totaal: number;
   maanden?: number; // enkel fiscaal
@@ -318,21 +319,21 @@ export const WETTELIJKE_VERMELDINGEN = {
   /** Wet 2 augustus 2002, art. 6: forfait en redelijke invorderingskosten. */
   b2bForfait: `Forfaitaire schadevergoeding: €${B2B_FORFAIT_EUR} per onbetaalde factuur, van rechtswege, bovenop de interest. Daarnaast kunt u een redelijke vergoeding vragen voor hogere invorderingskosten, zoals de kosten van een incassobureau of advocaat.`,
   /** Boek XIX WER, art. XIX.2: kosteloze eerste herinnering en wachttermijn. */
-  consumentEersteHerinnering: `Verkoopt u aan particulieren, dan gelden sinds 1 september 2023 strengere regels. Eerst stuurt u een kosteloze eerste herinnering. Daarna krijgt de consument ${CONSUMENT_WACHTTERMIJN_DAGEN} kalenderdagen de tijd om te betalen. Die termijn start de derde werkdag na verzending per post, of de dag na verzending bij een elektronische herinnering. Pas daarna mogen interest en een schadebeding aangerekend worden, en alleen als uw algemene voorwaarden dat voorzien.`,
-  /** Boek XIX WER, art. XIX.4: plafond op interest plus kosten. */
+  consumentEersteHerinnering: `Verkoopt u aan particulieren, dan gelden sinds 1 september 2023 strengere regels. Eerst stuurt u een kosteloze eerste herinnering. Daarna krijgt de consument ${CONSUMENT_WACHTTERMIJN_DAGEN} kalenderdagen de tijd om te betalen. Die termijn start de derde werkdag na verzending per post, of de dag na verzending bij een elektronische herinnering. Pas na de wachttermijn mag de onderneming verwijlinterest en/of een forfaitaire vergoeding vorderen als die uitdrukkelijk zijn overeengekomen. Een kmo mag in dat geval de overeengekomen verwijlinterest laten lopen vanaf de kalenderdag na verzending van de herinnering.`,
+  /** Boek XIX WER, art. XIX.4, 2°: aparte grens voor de forfaitaire vergoeding. */
   consumentPlafond:
-    "Plafond op interest plus kosten samen: €20 bij een saldo tot en met €150; €30 plus 10% op de schijf van €150,01 tot €500; €65 plus 5% op het bedrag boven €500, met een absoluut maximum van €2.000.",
-  /** Boek XIX WER, art. XIX.8: sanctie bij ontbrekende of foute eerste herinnering. */
-  consumentGeenSchadebeding:
-    "Is de eerste herinnering niet of niet correct verstuurd, dan is geen enkel schadebeding verschuldigd (art. XIX.8 WER).",
+    "De forfaitaire vergoeding is alleen verschuldigd als die uitdrukkelijk is overeengekomen. Haar wettelijke maximum: €20 bij een saldo tot en met €150; €30 plus 10% op het deel boven €150 tot en met €500; €65 plus 5% op het deel boven €500, met een maximum van €2.000.",
+  /** Boek XIX WER, art. XIX.4, 1°: afzonderlijk maximumtarief voor de verwijlinterest. */
+  consumentInterestGrens:
+    "Voor verwijlinterest op het openstaande saldo geldt een afzonderlijk maximumtarief: de wettelijke interestvoet voor betalingsachterstand bij handelstransacties voor de betrokken periode.",
   /** Algemene disclaimer, letterlijk hergebruikt in de voettekst van elke modelbrief. */
   disclaimer:
     "Deze tool geeft algemene informatie en rekenhulp, geen juridisch advies: laat bij betwisting of grote bedragen uw berekening nakijken door een advocaat, gerechtsdeurwaarder of incassopartner.",
 } as const;
 
-/** Boek XIX WER, art. XIX.4: de verwijlinterest voor consumenten mag de referentievoet voor handelstransacties niet overschrijden. */
-export function consumentMaxVoetTekst(jaar: number, voet: number): string {
-  return `De verwijlinterest mag nooit hoger zijn dan de referentie-interestvoet voor handelstransacties (${formatPercent(voet)} in ${jaar}).`;
+/** Korte samenvatting voor het resultaat en de modelbrief (art. XIX.4, 2° WER). */
+export function consumentForfaitMaximumTekst(geformatteerdMaximum: string): string {
+  return `Voor dit saldo bedraagt het wettelijke maximum van de forfaitaire vergoeding ${geformatteerdMaximum}, en die vergoeding kan alleen worden gevraagd als ze uitdrukkelijk is overeengekomen.`;
 }
 
 // ---------------------------------------------------------------------------
