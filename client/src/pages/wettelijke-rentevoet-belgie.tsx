@@ -21,6 +21,8 @@ import {
   formatPercent,
   B2B_FORFAIT_EUR,
   CONSUMENT_WACHTTERMIJN_DAGEN,
+  consumentForfaitMaximumTekst,
+  WETTELIJKE_VERMELDINGEN,
   BRON_LABEL,
   type InterestRegime,
 } from "@shared/wettelijke-interest";
@@ -53,7 +55,7 @@ const REGIMES: RegimeOptie[] = [
     id: "consument",
     label: "Factuur aan een consument",
     toelichting: `Boek XIX WER · na gratis herinnering + ${CONSUMENT_WACHTTERMIJN_DAGEN} dagen · geplafonneerd`,
-    startLabel: `Startdatum interest (na herinnering + ${CONSUMENT_WACHTTERMIJN_DAGEN} kalenderdagen)`,
+    startLabel: `Startdatum waarop de interest begint te lopen`,
     startHint: "Eerst een kosteloze eerste herinnering, dan 14 kalenderdagen wachten. Pas daarna mag interest lopen.",
   },
   {
@@ -113,9 +115,6 @@ export default function WettelijkeRentevoetBelgie() {
     return berekenWettelijkeInterest({ hoofdsom: bedrag, van, tot, regime, metForfait });
   }, [hoofdsom, startDatum, eindDatum, regime, metForfait]);
 
-  const plafondOverschreden =
-    resultaat !== null && resultaat.plafond !== null && resultaat.interest > resultaat.plafond;
-
   // Enkel B2B en enkel als bedrag of vertraging groot genoeg is (regel in shared/collectpro.ts).
   const toonCollectProCta =
     resultaat !== null &&
@@ -137,7 +136,7 @@ export default function WettelijkeRentevoetBelgie() {
             In {actueel.jaar} bedraagt de wettelijke interestvoet {formatPercent(actueel.burgerlijk)}. Voor facturen
             tussen ondernemingen geldt {formatPercent(actueel.handelS1)} (1e semester) en {formatPercent(actueel.handelS2)}{" "}
             (2e semester), voor belastingschulden {formatPercent(actueel.fiscaal)}. Kies hieronder uw situatie en bereken
-            de interest per periode, inclusief het forfait van €{B2B_FORFAIT_EUR} of het plafond voor consumenten.
+            de interest per periode, met het forfait van €{B2B_FORFAIT_EUR} voor handelstransacties of het aparte maximum van de forfaitaire vergoeding bij consumenten.
           </p>
           <div className="bg-primary-foreground/10 backdrop-blur rounded-lg p-4 border border-primary-foreground/20">
             <p className="text-lg font-semibold mb-2">⚖️ Actuele interestvoeten {actueel.jaar}</p>
@@ -310,18 +309,11 @@ export default function WettelijkeRentevoetBelgie() {
 
                           {resultaat.plafond !== null && (
                             <div
-                              className={`rounded-md p-3 text-xs ${
-                                plafondOverschreden
-                                  ? "bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-100"
-                                  : "bg-muted text-muted-foreground"
-                              }`}
+                              className="space-y-1 rounded-md bg-muted p-3 text-xs text-muted-foreground"
                               data-testid="text-plafond"
                             >
-                              <strong>Boek XIX WER:</strong> interest en kosten samen mogen bij dit saldo maximaal{" "}
-                              {eur(resultaat.plafond)} bedragen.
-                              {plafondOverschreden
-                                ? " De berekende interest overschrijdt dat plafond: reken niet meer aan dan het plafond, en enkel als uw voorwaarden een schadebeding voorzien."
-                                : " Elk bijkomend schadebeding telt mee voor dit plafond."}
+                              <p><strong>Boek XIX WER:</strong> {consumentForfaitMaximumTekst(eur(resultaat.plafond))}</p>
+                              <p>{WETTELIJKE_VERMELDINGEN.consumentInterestGrens} Het forfait is niet meegeteld in dit totaal.</p>
                             </div>
                           )}
                         </div>

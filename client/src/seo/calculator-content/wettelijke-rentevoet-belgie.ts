@@ -9,7 +9,6 @@ import {
   B2B_FORFAIT_EUR,
   BRON_LABEL,
   WETTELIJKE_VERMELDINGEN,
-  consumentMaxVoetTekst,
   getActueleRentevoeten,
   formatPercent,
 } from "../../../../shared/wettelijke-interest";
@@ -70,7 +69,7 @@ export const wettelijkeRentevoetBelgieContent: CalculatorEducationalContent = {
           kind: "ul",
           items: [
             `Handelstransacties (onderneming aan onderneming of aan een overheid): de interestvoet van de wet van 2 augustus 2002, ${formatPercent(actueel.handelS1)} in ${jaar}. De interest loopt van rechtswege vanaf de dag na de vervaldag, zonder ingebrekestelling, en er komt een forfait van €${B2B_FORFAIT_EUR} per factuur bovenop.`,
-            `Consumenten (Boek XIX Wetboek Economisch Recht, sinds 1 september 2023): interest mag pas lopen na een kosteloze eerste herinnering en een wachttermijn van 14 kalenderdagen. De verwijlinterest mag niet hoger zijn dan de referentievoet voor handelstransacties, en interest plus kosten samen zijn geplafonneerd.`,
+            `Consumenten (Boek XIX WER): eerst een kosteloze herinnering en een wachttermijn van 14 kalenderdagen. De verwijlinterest heeft een eigen maximumpercentage. Een uitdrukkelijk overeengekomen forfaitaire vergoeding heeft daarnaast een apart maximumbedrag.`,
             `Burgerlijke zaken (particulieren onderling, huur, schadevergoedingen, lonen): de wettelijke interestvoet van ${formatPercent(actueel.burgerlijk)}. Interest loopt in principe pas vanaf de ingebrekestelling (aanmaning), tenzij de wet of het contract anders bepaalt.`,
             `Fiscale schulden (inkomstenbelastingen): ${formatPercent(actueel.fiscaal)} nalatigheidsinterest, berekend per kalendermaand en niet per dag. Voor btw geldt ${formatPercent(BTW_NALATIGHEIDSINTEREST)}.`,
           ],
@@ -125,8 +124,8 @@ export const wettelijkeRentevoetBelgieContent: CalculatorEducationalContent = {
           kind: "ul",
           items: [
             WETTELIJKE_VERMELDINGEN.consumentPlafond,
-            consumentMaxVoetTekst(jaar, actueel.handelS1),
-            WETTELIJKE_VERMELDINGEN.consumentGeenSchadebeding,
+            WETTELIJKE_VERMELDINGEN.consumentInterestGrens,
+            "Bij een openstaand saldo van €1.000 is €90 het wettelijke maximum voor de forfaitaire vergoeding, niet voor de verwijlinterest of voor beide samen.",
           ],
         },
       ],
@@ -178,11 +177,11 @@ export const wettelijkeRentevoetBelgieContent: CalculatorEducationalContent = {
     },
     {
       question: "Mag ik een consument dezelfde interest aanrekenen als een bedrijf?",
-      answer: `Nee. Bij consumenten (Boek XIX WER) moet u eerst een gratis herinnering sturen en 14 kalenderdagen wachten. De interest mag maximaal de referentievoet voor handelstransacties bedragen (${formatPercent(actueel.handelS1)} in ${jaar}) en interest plus kosten samen zijn geplafonneerd: €20 tot €150 saldo, €30 + 10% tot €500, €65 + 5% daarboven, met een maximum van €2.000.`,
+      answer: `Niet automatisch. Na een kosteloze eerste herinnering en de termijn van 14 kalenderdagen mag u overeengekomen verwijlinterest vorderen. ${WETTELIJKE_VERMELDINGEN.consumentInterestGrens} Een uitdrukkelijk overeengekomen forfaitaire vergoeding heeft een apart wettelijk maximum: bij €1.000 openstaand is dat €90, zonder de interest mee te tellen.`,
     },
     {
       question: "Vanaf wanneer begint wettelijke interest te lopen?",
-      answer: "Bij handelstransacties vanaf de dag na de vervaldag van de factuur, van rechtswege. Bij consumenten pas na de kosteloze eerste herinnering en de wachttermijn van 14 kalenderdagen. In burgerlijke zaken (art. 5.240 BW) in principe vanaf de ingebrekestelling, tenzij de wet of het contract de interest van rechtswege laat lopen.",
+      answer: "Bij handelstransacties vanaf de dag na de vervaldag van de factuur, van rechtswege. Bij consumenten mag de overeengekomen verwijlinterest pas worden gevorderd na de kosteloze eerste herinnering en de wachttermijn van 14 kalenderdagen. Een kmo mag die interest dan laten lopen vanaf de kalenderdag na verzending van de herinnering. In burgerlijke zaken (art. 5.240 BW) in principe vanaf de ingebrekestelling, tenzij de wet of het contract de interest van rechtswege laat lopen.",
     },
     {
       question: "Hoe wordt fiscale nalatigheidsinterest berekend?",

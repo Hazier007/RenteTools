@@ -86,6 +86,45 @@ describe("briefteksten", () => {
     expect(brief.bijlage?.titel).toContain("indicatieve");
   });
 
+  it("houdt bij consumenten de interest en het forfaitmaximum in brief en PDF-bijlage apart", async () => {
+    const berekening = berekenWettelijkeInterest({
+      hoofdsom: 1000,
+      van: new Date(2026, 0, 1),
+      tot: new Date(2027, 0, 1),
+      regime: "consument",
+    });
+    expect(berekening.dagen).toBe(365);
+    expect(berekening.interest).toBeCloseTo(105, 2);
+    expect(berekening.plafond).toBe(90);
+    expect(berekening.forfait).toBe(0);
+    expect(berekening.totaal).toBeCloseTo(1105, 2);
+
+    const g: BriefGegevens = {
+      ...basisGegevens("consument-eerste-herinnering"),
+      schuldeiser: { naam: "Fictieve afzender", adres: "Teststraat 1" },
+      schuldenaar: { naam: "Fictieve ontvanger", adres: "Testlaan 2" },
+      betaalrekening: "",
+      factuurnummer: "TEST-001",
+    };
+    const brief = stelBriefOp(g, berekening);
+    const tekst = brief.alineas.join(" ");
+    const noten = brief.bijlage?.noten.join(" ") ?? "";
+    for (const uitvoer of [tekst, noten]) {
+      expect(uitvoer).toContain("maximum van de forfaitaire vergoeding €90,00");
+      expect(uitvoer).toContain("afzonderlijk maximumtarief");
+      expect(uitvoer).not.toMatch(/interest en kosten samen|overschrijdt dat plafond/i);
+    }
+    expect(tekst).toContain("wij rekenen u hiervoor geen kosten of interest aan");
+    expect(noten).toContain("niet opgenomen in het indicatieve totaal");
+    expect(brief.bijlage?.totalen).toContainEqual({ label: "Nalatigheidsinterest (365 dagen)", bedrag: "€105,00" });
+    const pdf = await genereerAanmaningPdf(g, berekening);
+    expect(pdf.paginas).toBeGreaterThanOrEqual(2);
+    if (process.env.AANMANING_PDF_UITVOER) {
+      fs.mkdirSync(process.env.AANMANING_PDF_UITVOER, { recursive: true });
+      fs.writeFileSync(path.join(process.env.AANMANING_PDF_UITVOER, pdf.bestandsnaam), Buffer.from(pdf.bytes));
+    }
+  });
+
   it("biedt per regime enkel de passende sjablonen aan", () => {
     expect(sjablonenVoorRegime("handel")).toEqual(["b2b-aanmaning", "b2b-ingebrekestelling"]);
     expect(sjablonenVoorRegime("consument")).toEqual(["consument-eerste-herinnering"]);
