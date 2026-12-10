@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Header from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
+import SpaarrenteManualAd from "@/components/ui/spaarrente-manual-ad";
 import SpaarrenteCalculator from "@/components/calculators/spaarrente-calculator";
 import GoogleAdsense from "@/components/ui/google-adsense";
 import RateComparisonWidget from "@/components/rate-comparison";
@@ -197,6 +198,8 @@ export default function HoogsteSpaarrenteBelgie() {
 
               {/* Uitleg en FAQ: dezelfde inhoud als de server-side HTML (server/seo-config.ts) */}
               <EducationalSections content={hoogsteSpaarrenteBelgieContent} faqTitle="Veelgestelde vragen over spaarrente" />
+
+              <SpaarrenteManualAd />
 
               {/* Related Calculators */}
               <RelatedCalculators currentSlug="hoogste-spaarrente-belgie" />
